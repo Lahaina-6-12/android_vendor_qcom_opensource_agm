@@ -20,7 +20,9 @@ cc_library_shared {
         "-D_ANDROID_",
         "-D_GNU_SOURCE",
         "-Wall",
+        "-Wno-incompatible-pointer-types",
         "-Wno-macro-redefined",
+        "-Wno-pointer-integer-compare",
         "-Wno-tautological-compare",
     ] + select(soong_config_variable("ANDROID", "target_board_platform"), {
         "lahaina": ["-DUSE_GAPLESS_CUSTOM_SPR_CONFIG"],
