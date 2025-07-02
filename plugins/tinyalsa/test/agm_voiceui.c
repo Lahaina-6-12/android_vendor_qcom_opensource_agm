@@ -114,7 +114,7 @@ static void *event_wait_thread_loop(void *context)
         ret = mixer_read_event(mixer, &mixer_event);
         if (ret >= 0) {
             printf("Event Received %s\n",  mixer_event.data.elem.id.name);
-            read_event_data(mixer, mixer_event.data.elem.id.name);
+            read_event_data(mixer, (char *)mixer_event.data.elem.id.name);
         } else {
             printf("%s: mixer_read failed, ret = %d\n", __func__, ret);
         }
@@ -229,7 +229,7 @@ static void* merge_payload(uint32_t miid, int num, int *sum,  ...)
         return NULL;
     }
 
-    va_start(valist, num);
+    va_start(valist, sum);
     for (i = 0; i < num; i++) {
         temp[i] = va_arg(valist, char *);
         size[i] = get_file_size(temp[i]);
@@ -265,7 +265,8 @@ void voice_ui_test(unsigned int card, unsigned int device, unsigned int audio_in
     struct device_config dev_config;
     int ret = 0;
     enum pcm_format format = PCM_FORMAT_S16_LE;
-    uint32_t miid = 0, param_size = 0;
+    uint32_t miid = 0;
+    int param_size = 0;
     void *param_buf = NULL;
 
     memset(&config, 0, sizeof(config));
