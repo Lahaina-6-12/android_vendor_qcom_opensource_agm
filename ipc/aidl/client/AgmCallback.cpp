@@ -64,14 +64,13 @@ AgmCallback::~AgmCallback() {
         const ::aidl::vendor::qti::hardware::agm::AgmReadWriteEventCallbackParams
                 &in_rwDonePayload) {
     struct agm_event_cb_params *agmLegacyEventParams = NULL;
-    struct agm_event_read_write_done_payload agmLegacyReadWriteDonePayload;
+    struct agm_event_read_write_done_payload agmLegacyReadWriteDonePayload{};
     struct agm_buff *buffer = &agmLegacyReadWriteDonePayload.buff;
 
-    // memset(&agmLegacyReadWriteDonePayload, 0, sizeof(struct agm_event_read_write_done_payload));
     agmLegacyEventParams = (struct agm_event_cb_params *)calloc(
             1, (sizeof(struct agm_event_cb_params) +
                 sizeof(struct agm_event_read_write_done_payload)));
-    if (!agmLegacyEventParams) {
+    if (agmLegacyEventParams == nullptr) {
         ALOGE("Not enough memory for agmLegacyEventParams");
         return status_tToBinderResult(-ENOMEM);
     }
@@ -99,7 +98,7 @@ AgmCallback::~AgmCallback() {
     if (!in_rwDonePayload.payload.buffer.metadata.empty()) {
         buffer->metadata_size = in_rwDonePayload.payload.buffer.metadata.size();
         buffer->metadata = (uint8_t *)calloc(1, buffer->metadata_size);
-        if (!buffer->metadata) {
+        if (buffer->metadata == nullptr) {
             ALOGE("Not enough memory for buffer->metadata");
             free(agmLegacyEventParams);
             return status_tToBinderResult(-ENOMEM);
@@ -111,7 +110,7 @@ AgmCallback::~AgmCallback() {
            sizeof(agmLegacyReadWriteDonePayload));
 
     mCallback(mSessionId, agmLegacyEventParams, mClientData);
-    if (buffer->metadata) free(buffer->metadata);
+    free(buffer->metadata);
     free(agmLegacyEventParams);
     return ::ndk::ScopedAStatus::ok();
 }

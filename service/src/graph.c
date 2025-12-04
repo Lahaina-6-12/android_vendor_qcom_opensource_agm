@@ -2319,7 +2319,7 @@ int graph_get_tckv_data_from_acdb(
         goto end;
     }
 
-    AGM_LOGI("expected size = %d query_size= %d",
+    AGM_LOGI("expected size = %zu query_size= %zu",
                 *payload_size, query_payload_size);
     if (*payload_size > query_payload_size) {
         AGM_LOGE("payload size is too small to hold result.");
