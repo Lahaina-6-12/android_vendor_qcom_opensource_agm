@@ -1074,7 +1074,7 @@ static int parse_virtual_snd_card()
                                           SND_NODE_TYPE_PCM,
                                           node_list, num_nodes);
     if (ret) {
-        AGM_LOGI("%s: failed to get non-alsa pcm node list, err %d, continuing\n", ret);
+        AGM_LOGI("failed to get non-alsa pcm node list, err %d, continuing\n", ret);
         goto done;
     }
 
